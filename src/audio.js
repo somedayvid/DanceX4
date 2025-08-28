@@ -8,6 +8,7 @@ let instrumental = {};
 let fullSong = {};
 
 let firstPass = true;
+let loading = false;
 
 
 // 3 - here we are faking an enumeration
@@ -85,13 +86,18 @@ const individualAudios = (audioPath, object) => {
 const loadSoundFile = (filePath, audioElement) => audioElement.src = filePath;
 
 const loadBeatsAndSong = (filepath) =>{
-    loadSoundFile(`media/${filepath}/drums.mp3`,audioList[0].audioElement)
-    loadSoundFile(`media/${filepath}/other.mp3`,audioList[1].audioElement)
-    loadSoundFile(`media/${filepath}/bass.mp3`,audioList[2].audioElement)
-    loadSoundFile(`media/${filepath}/instrumental.mp3`,audioList[3].audioElement)
+    return new Promise((resolve,reject) =>{
+        loading = true;
+        
+        loadSoundFile(`media/${filepath}/drums.mp3`,audioList[0].audioElement)
+        loadSoundFile(`media/${filepath}/other.mp3`,audioList[1].audioElement)
+        loadSoundFile(`media/${filepath}/bass.mp3`,audioList[2].audioElement)
+        loadSoundFile(`media/${filepath}/instrumental.mp3`,audioList[3].audioElement)
 
-    loadSoundFile(`media/${filepath}/original.mp3`,fullSong.audioElement);
-    firstPass = true;
+        loadSoundFile(`media/${filepath}/original.mp3`,fullSong.audioElement);
+        firstPass = true;
+
+    });
 }
 
 const playCurrentSound = () => {
@@ -103,9 +109,11 @@ const playCurrentSound = () => {
         }
     }
     if(firstPass){
+        fullSong.audioElement.play();
+        fullSong.audioElement.pause();
         setTimeout(function(){
                 fullSong.audioElement.play();
-        }, 1500);
+        }, 1000);
         firstPass = false;
     }
 }  
