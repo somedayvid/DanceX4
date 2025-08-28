@@ -1,4 +1,5 @@
 import {keys} from './keyInputManager.js';
+import * as select from './song-selection.js';
 
 let screens = {
     Home : "Home",
@@ -78,6 +79,7 @@ const keyInput = () =>{
                 home.style.display = "block";
                 songsWheel.style.display = "none";
             }
+            select.keyPress();
             break;
     }
     // console.log(currentScreen);
