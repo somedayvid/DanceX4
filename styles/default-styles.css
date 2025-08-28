@@ -5,41 +5,50 @@
 body {
   background: #eeeeee;
   font-family: tahoma, verdana, sans serif;
+  background-color: black;
+  display: flex;
+  justify-content: center;
 }
 
-#text-info{
-  position: absolute;
-  left: 36%;
-  top: 45%;
-  color:white;
-  width: 33%;
-  display: flex;
-  flex-direction: column;
+#main {
+  display: grid;
+  grid-template-areas: "stack";
+  place-items: center;
+}
+
+#home{
+  color: black;
+}
+
+.inactive{
+  display: none;
+  color:black;
+}
+
+/* #game-container{
+  display:grid;
+  grid-template-areas: ;
+} */
+
+canvas, #screens{
+  grid-area: stack;
 }
 
 h1{
   font-size: 5rem;
   margin-bottom: 1rem;
+  display: flex;
+  justify-content: center;
+}
+
+div{
+  color: white;
 }
 
 canvas {
-  margin-top: -8px;
-  box-shadow: 4px 4px 8px rgba(0,0,0,0.5);
-  background: #fafafa;
-  position: absolute;
-  top:0;
-  left:0;
+
 }
-#score-info{
-  position: absolute;
-  bottom: 0;
-  width: 33%;
-  height: 7%;
-  font-size: 20px;
-  color:pink; 
-  display: flex;
-  justify-content: space-evenly;
-}
+
 .game-display{
   width: 50%;
   justify-content: center;
@@ -55,15 +64,6 @@ canvas {
   right:2%;
   top:52%;
   width: 27%;
-}
-#controls-guide{
-  position: absolute;
-  bottom:14%;
-  width: 33%;
-  left:30px;
-  font-size: 30px;
-  display: flex;
-  justify-content: space-between;
 }
 #controls-guide > p{
   margin: 0 11%;
