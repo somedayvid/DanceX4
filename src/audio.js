@@ -123,29 +123,4 @@ const setVolume = value => {
     fullSong.audioGainNode.gain.value = value;
 }
 
-const bassBoost = value =>{
-    for(let index in audioList){
-        audioList[index].audioBiquadFilter.type = "lowshelf";
-        audioList[index].audioBiquadFilter.frequency.value = 1000;
-        audioList[index].audioBiquadFilter.gain.value = value;
-    }
-
-    fullSong.audioBiquadFilter.type = "lowshelf";
-    fullSong.audioBiquadFilter.frequency.value = 2000;
-    fullSong.audioBiquadFilter.gain.value = value;
-
-}
-
-const trebleBoost = value =>{
-    for(let index in audioList){
-        audioList[index].audioBiquadFilter.type = "highshelf";
-        audioList[index].audioBiquadFilter.frequency.value = 2000;
-        audioList[index].audioBiquadFilter.gain.value = value;
-    }
-
-    fullSong.audioBiquadFilter.type = "highshelf";
-    fullSong.audioBiquadFilter.frequency.value = 2000;
-    fullSong.audioBiquadFilter.gain.value = value;
-}
-
-export {audioList,fullSong,setupWebaudio,playCurrentSound,pauseCurrentSound,loadSoundFile,setVolume, bassBoost,trebleBoost, loadBeatsAndSong};
+export {audioList,fullSong,setupWebaudio,playCurrentSound,pauseCurrentSound,loadSoundFile,setVolume, loadBeatsAndSong};

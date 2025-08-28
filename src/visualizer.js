@@ -50,7 +50,8 @@ let noteHitterOutline = [];
 
 let timeBetweenNotes = 225;
 
-let rotation = 0;
+let canvasNoteRowOffset = 125;
+let canvasNoteRowMargin = 65;
 
 const setupCanvas = (canvasElement,audioList, fullSong) =>{
 	// create drawing context
@@ -60,7 +61,7 @@ const setupCanvas = (canvasElement,audioList, fullSong) =>{
 	canvasWidth = canvasElement.width;
 	canvasHeight = canvasElement.height;
 
-	canvasStartX = 30;
+	canvasStartX = 0;
 
 	// keep a reference to the analyser node
 	fullSongAnalyser = fullSong.audioAnalyser;
@@ -82,8 +83,9 @@ const setupCanvas = (canvasElement,audioList, fullSong) =>{
 	audioData[2] = bassData;
 	audioData[3] = instrumentalData;
 
+	//draws the outlines of the notes
 	for(let i = 0; i < 4; i++){
-		noteHitterOutline.push(new Arrow(ctx, canvasStartX + 65 + 125 * i , canvasHeight - canvasHeight/6, Math.PI/2 * i, false));
+		noteHitterOutline.push(new Arrow(ctx, canvasStartX + canvasNoteRowMargin + canvasNoteRowOffset * i , canvasHeight - canvasHeight/6, Math.PI/2 * i, false));
 	}
 	circleCenterX = canvasWidth / 2;
 	circleCenterY = canvasHeight / 2 + 200;
@@ -92,136 +94,31 @@ const setupCanvas = (canvasElement,audioList, fullSong) =>{
 const draw = (params={}) =>{
   // 1 - populate the audioData array with the frequency data from the analyserNode
 	// notice these arrays are passed "by reference" 
-    if(dataType == "frequency"){
-		nodeRefList[0].getByteFrequencyData(drumData);
-		nodeRefList[1].getByteFrequencyData(otherData);
-		nodeRefList[2].getByteFrequencyData(bassData);
-		nodeRefList[3].getByteFrequencyData(instrumentalData);
+	nodeRefList[0].getByteFrequencyData(drumData);
+	nodeRefList[1].getByteFrequencyData(otherData);
+	nodeRefList[2].getByteFrequencyData(bassData);
+	nodeRefList[3].getByteFrequencyData(instrumentalData);
 
-		fullSongAnalyser.getByteFrequencyData(fullSongData);
+	fullSongAnalyser.getByteFrequencyData(fullSongData);
 
-		for(let index in notesManager){
-			notesManager[index].lowerLim = byteFreqNotesLim[notesManager[index].number];
-		}
-    }
-    else if(dataType == "waveform"){
-		nodeRefList[0].getByteTimeDomainData(drumData);
-		nodeRefList[1].getByteTimeDomainData(otherData);
-		nodeRefList[2].getByteTimeDomainData(bassData);
-		nodeRefList[3].getByteTimeDomainData(instrumentalData);
-
-		fullSongAnalyser.getByteTimeDomainData(fullSongData);
-
-		for(let index in notesManager){
-			notesManager[index].lowerLim = 0.5019607843137255;
-		}
-    }
-
+	for(let index in notesManager){
+		notesManager[index].lowerLim = byteFreqNotesLim[notesManager[index].number];
+	}
+    
 	ctx.save();
-	ctx.fillStyle = "black";
+	ctx.fillStyle = "white";
 	ctx.rect(0,0, canvasWidth, canvasHeight);
 	ctx.fill();
 	ctx.restore();
 
-	// Draw lines based on frequency data
-	if(params.showBars){
-		const barWidth = (canvasWidth - canvasStartX)/fullSongData.length;
-		let x = canvasWidth;
-
-		ctx.save();
-		ctx.lineWidth = 10;
-		for (let i = 0; i < fullSongData.length; i++) {
-			const barHeight = fullSongData[i];
-			const hue = i * 2; 
-
-			ctx.strokeStyle = `hsl(${hue}, 100%, 50%)`;
-			ctx.beginPath();
-			ctx.moveTo(x, 0);
-			ctx.lineTo(x, (canvasHeight / 2) - barHeight);
-			ctx.stroke();	
-
-			x -= barWidth;
-		}	
-		ctx.restore();
-	}
-
 	//draws a white background for the notes to move on
 	ctx.save();
 	ctx.beginPath();
-	ctx.fillStyle = "white";
+	ctx.fillStyle = "black";
 	ctx.rect(canvasStartX, 0, canvasWidth/3, canvasHeight);
 	ctx.fill();
 	ctx.closePath();
 	ctx.restore();
-		
-	if(params.showCircleBars){
-		const pulseRadius = 120;
-
-		// Rotate the bars
-		rotation += 0.01;
-		ctx.save();
-		ctx.translate(circleCenterX, circleCenterY);
-		ctx.rotate(rotation);
-		
-		// Draw frequency bars
-		for (let i = 0; i < fullSongData.length; i++) {
-			const angle = (i / fullSongData.length) * Math.PI * 2;
-			const barHeight = fullSongData[i] / 2;
-			const hue = i * 2; 
-			const barWidth = 4;
-			
-			ctx.save();
-			ctx.rotate(angle);
-			ctx.fillStyle = `hsl(${hue}, 100%, 50%)`;
-			ctx.fillRect(pulseRadius, -barWidth / 2, barHeight, barWidth);
-			ctx.restore();
-		}
-		ctx.restore();
-	}
-
-	//draws the circular beat thing 
-	if(params.showCircle){
-		let maxRadius = canvasHeight/4;
-	
-		ctx.save();
-		for(let i = 0; i < fullSongData.length; i++){
-			let percent = fullSongData[i] / 255;
-			let circleRadius = percent * maxRadius;
-		
-			ctx.beginPath();
-			ctx.fillStyle = utils.rainbow(rotation, .34-percent/3.0);
-			ctx.arc(circleCenterX, circleCenterY,circleRadius, 0, 2 * Math.PI, false);			
-			ctx.fill();
-			ctx.closePath();	
-		}
-		ctx.restore();
-	}
-
-	//draws the line that goes crazy that is next to the bars
-	if(params.showLine){
-		let x = canvasStartX + canvasWidth/3;
-		// Draw a single line representing the frequency
-		const sliceWidth = canvasWidth / fullSongData.length;
-		ctx.save();
-		ctx.beginPath();
-		for (let i = 0; i < fullSongData.length; i++) {
-			const value = fullSongData[i];
-			let y = (canvasHeight / 2) - (value / 255) * canvasHeight / 2;
-
-			if (i == 0) {
-				ctx.moveTo(x, y);
-			} else {
-				ctx.lineTo(x, y);
-			}
-
-			x += sliceWidth;
-		}
-
-		ctx.strokeStyle = utils.rainbow(rotation);
-		ctx.lineWidth = 3;
-		ctx.stroke();
-		ctx.restore();
-	}
 	
 	//draws the notes that move
 	for(let i = 0; i < audioData.length; i++){
@@ -240,7 +137,7 @@ const draw = (params={}) =>{
 			for(let index in notesManager){
 				if(notesManager[index].number == i && notesManager[index].canSpawn && allCanSpawn){
 					if(x > notesManager[index].lowerLim){
-						arrowsList[notesManager[index].number].push(new Arrow(ctx, canvasStartX + 65 + 125 * i , -50, Math.PI/2 * i,true, 15));
+						arrowsList[notesManager[index].number].push(new Arrow(ctx, canvasStartX + canvasNoteRowMargin + canvasNoteRowOffset * i , -50, Math.PI/2 * i,true, 15));
 						notesManager[index].canSpawn = false;
 						setTimeout(() =>{ notesManager[index].canSpawn = true}, timeBetweenNotes);
 						break;
@@ -254,9 +151,7 @@ const draw = (params={}) =>{
 	for(let index in arrowsList){
 		for(let furtherIndex in arrowsList[index]){
 			arrowsList[index][furtherIndex].update();
-			if(params.showNotes){
-				arrowsList[index][furtherIndex].draw();
-			}
+			arrowsList[index][furtherIndex].draw();
 		}
 	}
 
@@ -298,7 +193,7 @@ const draw = (params={}) =>{
 			//playHitSound();
 			const hitQualityNumber = checkNoteHit(isKeysPressed[index].number);
 			if(hitQualityNumber != -1){
-				hitQualityList.push(new HitQualityDisplay(canvasStartX + 65 + 125 * isKeysPressed[index].number, hitQualityNumber));
+				hitQualityList.push(new HitQualityDisplay(canvasStartX + canvasNoteRowMargin + canvasNoteRowOffset * isKeysPressed[index].number, hitQualityNumber));
 			}
 		}
 	}
@@ -337,13 +232,13 @@ class Arrow {
 		if(!this.waiting && !this.expired && !autoplay){
 			this.waiting = true;
 			setTimeout(() => {
-				hitQualityList.push(new HitQualityDisplay(canvasStartX + 65 + 125 * index, 0));
+				hitQualityList.push(new HitQualityDisplay(canvasStartX + canvasNoteRowMargin + canvasNoteRowOffset * index, 0));
 				game.comboBroke();
 				this.expired = true;
 			}, 100);
 		}
 		else if(autoplay){
-			hitQualityList.push(new HitQualityDisplay(canvasStartX + 65 + 125 * index, 3));
+			hitQualityList.push(new HitQualityDisplay(canvasStartX + canvasNoteRowMargin + canvasNoteRowOffset * index, 3));
 			continueCombo();
 			this.expired = true;
 		}
