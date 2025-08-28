@@ -17,7 +17,7 @@ body {
 }
 
 #home{
-  color: black;
+  color: white;
 }
 
 .inactive{
@@ -45,9 +45,9 @@ div{
   color: white;
 }
 
-canvas {
+/* canvas {
 
-}
+} */
 
 .game-display{
   width: 50%;

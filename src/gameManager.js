@@ -15,8 +15,8 @@ const comboIncrease = () =>{
 }
 
 const update = () => {
-    document.querySelector("#score-display").innerHTML = `Score: ${String(score)}`;
-    document.querySelector("#combo-display").innerHTML = `Combo: ${String(combo)}`;
+    // document.querySelector("#score-display").innerHTML = `Score: ${String(score)}`;
+    // document.querySelector("#combo-display").innerHTML = `Combo: ${String(combo)}`;
 }
 
 export {increaseScore, update, comboBroke, comboIncrease};
