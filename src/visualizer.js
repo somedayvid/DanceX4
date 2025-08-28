@@ -106,7 +106,7 @@ const draw = (params={}) =>{
 	}
     
 	ctx.save();
-	ctx.fillStyle = "white";
+	ctx.fillStyle = "black";
 	ctx.rect(0,0, canvasWidth, canvasHeight);
 	ctx.fill();
 	ctx.restore();
@@ -114,7 +114,7 @@ const draw = (params={}) =>{
 	//draws a white background for the notes to move on
 	ctx.save();
 	ctx.beginPath();
-	ctx.fillStyle = "black";
+	ctx.fillStyle = "white";
 	ctx.rect(canvasStartX, 0, canvasWidth/3, canvasHeight);
 	ctx.fill();
 	ctx.closePath();

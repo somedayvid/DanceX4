@@ -5,6 +5,7 @@ let screens = {
     Home : "Home",
     Upload : "Upload",
     SongSelection : "SongSelection",
+    Loading : "Loading",
     Gameplay : "Gameplay",
     Options : "Options",
     Tutorial : "Tutorial"
@@ -79,15 +80,12 @@ const keyInput = () =>{
                 home.style.display = "block";
                 songsWheel.style.display = "none";
             }
+            else if(keys.ArrowUp.pressed){
+                currentScreen = screens.Gameplay;
+            }
             select.keyPress();
             break;
-    }
-    // console.log(currentScreen);
-}
-
-const changeMenu = () =>{
-    switch(currentScreen){
-        case screens.Home:
+        case screens.Gameplay:
 
             break;
     }
