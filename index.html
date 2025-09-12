@@ -23,7 +23,23 @@
       </div>
 
       <div class="inactive" id="upload">
-        <p>this is upload</p>
+        <form action="/action_page.php">
+          <input type="file" id="myFile" name="filename">
+          <input type="submit">
+        </form>
+        <p>Files must be submitted in this format:
+          <ul>
+            <li>Main Folder: Song Name - Artist Name</li>
+              <ul>
+                <li>bass.mp3</li>
+                <li>drums.mp3</li>
+                <li>instrumental.mp3</li>
+                <li>other.mp3</li>
+                <li>original.mp3</li>
+              </ul>
+              <li><br>Note:order of items in folder does not matter</li>
+          </ul>
+        </p>
       </div>
 
       <div class="inactive" id="tutorial">
@@ -31,7 +47,41 @@
       </div>
       
       <div class="inactive" id="options">
-        <p>this is options</p>
+        <div class="options-child selected-option" id="music-vol">
+          <div class="vol-box"></div>
+          <div class="vol-box"></div>
+          <div class="vol-box"></div>
+          <div class="vol-box"></div>
+          <div class="vol-box"></div>
+          <div class="vol-box vol-on"></div>
+          <div class="vol-box vol-on"></div>
+          <div class="vol-box vol-on"></div>
+          <div class="vol-box vol-on"></div>
+          <div class="vol-box vol-on"></div>
+        </div>
+        <div class="options-child" id="sfx-volume">
+          <div class="vol-box"></div>
+          <div class="vol-box"></div>
+          <div class="vol-box"></div>
+          <div class="vol-box"></div>
+          <div class="vol-box"></div>
+          <div class="vol-box vol-on"></div>
+          <div class="vol-box vol-on"></div>
+          <div class="vol-box vol-on"></div>
+          <div class="vol-box vol-on"></div>
+          <div class="vol-box vol-on"></div>
+        </div>
+        <div class="options-child" id="click-sound">
+
+        </div>
+        <div class="options-child" id="keybinding">
+
+        </div>
+      </div>
+
+      <div class="inactive" id="gameplay">
+        <p id="score-display"></p>
+        <p id="combo-display"></p>
       </div>
     </div>
   </div>

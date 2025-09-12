@@ -2,22 +2,26 @@ let keys = {
   ArrowLeft: {
     name: "ArrowLeft",
     pressed: false,
-    down: false
+    down: false,
+    number: 0
   },
   ArrowUp: {
     name: "ArrowUp",
     pressed: false,
-    down: false
+    down: false,
+    number: 1
   },
   ArrowRight: {
     name: "ArrowRight",
     pressed: false,
-    down: false
+    down: false,
+    number: 2
   },
   ArrowDown: {
     name: "ArrowDown",
     pressed: false,
-    down: false
+    down: false,
+    number: 3
   }
 };
 
@@ -51,4 +55,8 @@ const keyUp = (e) => {
     } 
 }
 
-export {keyDown, keyUp, keys}
+const assignNewKeys = (oldKey, newKey) =>{
+
+}
+
+export {keyDown, keyUp, assignNewKeys, keys}

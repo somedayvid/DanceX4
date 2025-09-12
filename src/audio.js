@@ -1,3 +1,4 @@
+import {setupSoundData} from "./visualizer.js";
 let audioList = [];
 
 let drums = {};
@@ -96,7 +97,7 @@ const loadBeatsAndSong = (filepath) =>{
 
         loadSoundFile(`media/${filepath}/original.mp3`,fullSong.audioElement);
         firstPass = true;
-
+        setupSoundData(audioList, fullSong);
     });
 }
 

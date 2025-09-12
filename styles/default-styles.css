@@ -17,7 +17,7 @@ body {
 }
 
 #home{
-  color: white;
+  color: black;
 }
 
 .inactive{
@@ -42,7 +42,7 @@ h1{
 }
 
 div{
-  color: white;
+  color: black;
 }
 
 /* canvas {
@@ -168,4 +168,38 @@ input:checked + .slider {
   outline: none;
   opacity: 0.7;
   transition: opacity .2s;
+}
+
+#options{
+  width: 30vw;
+  height: 40vh;
+  background-color: black;
+  
+}
+
+.options-child{
+  width: 2vw;
+  height: 25vh;
+  background-color: white;
+  border: solid;
+}
+
+.selected-option{
+  background-color: gray;
+}
+
+#music-vol{
+  display: flex;
+  flex-flow: column nowrap;
+}
+
+.vol-on{
+  background-color: blue;
+}
+
+.vol-box{
+  width: 1vw;
+  height: 1vw;
+  border: solid;
+  background-color: black;
 }

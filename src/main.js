@@ -16,53 +16,9 @@ let songSelectionData = {};
 let titleGone = false;
 let titleAlpha = 1;
 
-let isKeysPressed = {
-  s: {
-    justPressed: false,
-    pressed: false,
-    released: true,
-    number: 0
-  },
-  d: {
-    justPressed: false,
-    pressed: false,
-    released: true,
-    number: 1
-  },
-  j: {
-    justPressed: false,
-    pressed: false,
-    released: true,
-    number: 2
-  },
-  k: {
-    justPressed: false,
-    pressed: false,
-    released: true,
-    number: 3
-  }
-};
-
 let textInfoBox;
 
-const drawParams = {
-  showLine : true,
-  showBars : true,
-  showCircle : true,
-  showNotes : true,
-  showCircleBars : true
-};
-
-const DEFAULTS = Object.freeze({
-	bass  : "media/Taking What's Not Yours - TV Girl/bass.mp3",
-  drums : "media/Taking What's Not Yours - TV Girl/drums.mp3",
-  instrumental: "media/Taking What's Not Yours - TV Girl/instrumental.mp3",
-  other: "media/Taking What's Not Yours - TV Girl/other.mp3",
-  fullSong: "media/Taking What's Not Yours - TV Girl/original.mp3"
-});
-
 const init = () => {
-  audio.setupWebaudio(DEFAULTS.bass,DEFAULTS.drums,DEFAULTS.intrumental,DEFAULTS.other, DEFAULTS.fullSong);
 	let canvasElement = document.querySelector("canvas"); 
   screens.init();
   songSelect.init();
@@ -77,7 +33,7 @@ const init = () => {
 // Call `readAppData` and pass the callback function
   readAppData(handleData);
 	setupUI(canvasElement);
-  canvas.setupCanvas(canvasElement,audio.audioList, audio.fullSong);
+  canvas.setupCanvas(canvasElement);
   loop();
 }
 
@@ -160,13 +116,13 @@ const setupUI = canvasElement =>{
     input.keyUp(e);
   })
 } // end setupUI
-export {init, isKeysPressed};
+export {init};
 
 const loop = () =>{
   setTimeout(loop, 1000/60);
   if(!paused){
     game.update();
-    canvas.draw(drawParams);
+    canvas.draw();
   }
 }
 

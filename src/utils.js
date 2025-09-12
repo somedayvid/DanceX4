@@ -38,7 +38,7 @@ const drawArrow = (ctx, x, y,rotation, color, width) =>{
 const scoreLineHighlight = (ctx, startX) =>{
   drawLine(ctx, startX, 700, startX + 100, 700, "red", 15);
 }
-  
+
 const drawLine = (ctx, x1, y1,x2,y2, rotation = 0, strokeStyle = "black", lineWidth = 5) =>{
   ctx.save();
   ctx.rotate(rotation);
@@ -58,19 +58,5 @@ const drawSquare = (ctx, x,y, width,height) =>{
   ctx.fill();
   ctx.restore();
 }
-
-  // https://developer.mozilla.org/en-US/docs/Web/API/Fullscreen_API
-const goFullscreen = (element) => {
-    if (element.requestFullscreen) {
-      element.requestFullscreen();
-    } else if (element.mozRequestFullscreen) {
-      element.mozRequestFullscreen();
-    } else if (element.mozRequestFullScreen) { // camel-cased 'S' was changed to 's' in spec
-      element.mozRequestFullScreen();
-    } else if (element.webkitRequestFullscreen) {
-      element.webkitRequestFullscreen();
-    }
-    // .. and do nothing if the method is not supported
-};
   
-export {makeColor, getRandomColor, getLinearGradient, goFullscreen, scoreLineHighlight, drawLine, drawArrow, drawSquare, rainbow};
+export {makeColor, getRandomColor, getLinearGradient, scoreLineHighlight, drawLine, drawArrow, drawSquare, rainbow};
